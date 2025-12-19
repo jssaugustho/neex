@@ -36,7 +36,7 @@ class Ip {
 
   upsertIp(lookup: iLookup): Promise<iIpPayload> {
     return new Promise(async (resolve, reject) => {
-      let ip = (await Prisma.ip.findUnique({
+      let ip = (await Prisma.ip.findFirst({
         where: {
           address: lookup.ip,
         },

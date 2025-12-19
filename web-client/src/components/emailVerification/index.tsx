@@ -17,10 +17,10 @@ type emailVerificationProps = {
   input?: React.ReactNode | null;
   isLoading: boolean;
   isSuccess: boolean;
-  onSend: () => void;
-  sendLabel: string;
-  back: () => void;
-  backLabel: string;
+  onSend?: () => void;
+  sendLabel?: string;
+  back?: () => void;
+  backLabel?: string;
   message: string | null;
   locked?: boolean;
   reset: () => void;
@@ -60,7 +60,7 @@ export default function EmailVerification({
     if (email) {
       localStorage.setItem("session@email", email);
       setEmail(email);
-      onSend();
+      onSend && onSend();
     }
   };
 
@@ -106,15 +106,17 @@ export default function EmailVerification({
             ? "Enviando email..."
             : sendLabel}
         </Button>
-        <Button
-          disabled={disabled}
-          onClick={back}
-          className="back"
-          background={"transparent"}
-          type="button"
-        >
-          {backLabel}
-        </Button>
+        {back && (
+          <Button
+            disabled={disabled}
+            onClick={back}
+            className="back"
+            background={"transparent"}
+            type="button"
+          >
+            {backLabel}
+          </Button>
+        )}
       </div>
     </div>
   );
@@ -137,33 +139,38 @@ export default function EmailVerification({
         )}
       </div>
       <div className="buttons">
-        <Button
-          disabled={disabled}
-          type="button"
-          onClick={sendEmail}
-          background={disabled ? "transparent" : "gradient"}
-          className={`submit ${styles.variableButton}`}
-        >
-          {isLoading
-            ? "Verificando..."
-            : timeLeft > 0
-            ? `Aguarde ${timeString} para reenviar`
-            : "Reenviar Email"}
-        </Button>
-        <Button
-          onClick={() => {
-            resetTimeLeft();
-            setEmail("");
-            localStorage.removeItem("session@email");
-            reset();
-            setSended(false);
-          }}
-          className="back"
-          background={"transparent"}
-          type="button"
-        >
-          Voltar
-        </Button>
+        {onSend && (
+          <Button
+            disabled={disabled}
+            type="button"
+            onClick={sendEmail}
+            background={disabled ? "transparent" : "gradient"}
+            className={`submit ${styles.variableButton}`}
+          >
+            {isLoading
+              ? "Verificando..."
+              : timeLeft > 0
+              ? `Aguarde ${timeString} para reenviar`
+              : "Reenviar Email"}
+          </Button>
+        )}
+
+        {back && (
+          <Button
+            onClick={() => {
+              resetTimeLeft();
+              setEmail("");
+              localStorage.removeItem("session@email");
+              reset();
+              setSended(false);
+            }}
+            className="back"
+            background={"transparent"}
+            type="button"
+          >
+            Voltar
+          </Button>
+        )}
       </div>
     </div>
   );

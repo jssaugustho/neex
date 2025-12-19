@@ -4,5 +4,5 @@
     "rootDir": "src",
     "outDir": "dist"
   },
-  "include": ["src", "src/env.d.ts", "src/index.ts"]
+  "include": ["src", "src/env.d.ts", "src/index.ts", "src/core/Logger"]
 }

@@ -88,18 +88,18 @@ class User {
     });
   }
 
-  createNewUser(
+  async createNewUser(
     session: iSessionPayload,
     email: string,
     name: string,
     lastName: string,
     phone: string,
     passwd: string,
-    gender: "Male" | "Female" | "Other",
+    gender: "Male" | "Female" | "Non",
     log = true,
   ): Promise<iUser> {
-    return new Promise(async (resolve, reject) => {
-      const user = await Prisma.user.create({
+    const user = await Prisma.user
+      .create({
         data: {
           email,
           name,
@@ -120,36 +120,39 @@ class User {
           locale: session.locale,
           timeZone: session.timeZone,
         },
+      })
+      .catch(() => {
+        throw new errors.InternalServerError("Cannot create new User");
       });
 
-      if (!user)
-        return reject(new errors.InternalServerError("Cannot create new User"));
-
-      const verification = await Verification.generate2faLink(
-        user,
-        session,
-        "WELCOME_EMAIL",
-      );
-
-      await Verification.sendTransacionalEmail(
-        user,
-        verification,
-        session,
-        false,
-      );
-
-      if (log)
-        Logger.info(
-          {
-            user: user.id,
-            email: user.email,
-            sessionId: session.id,
-          },
-          "User created.",
-        );
-
-      resolve(user);
+    const verification = await Verification.generate2faLink(
+      user,
+      session,
+      "WELCOME_EMAIL",
+    ).catch((err) => {
+      throw err;
     });
+
+    await Verification.sendTransacionalEmail(
+      user,
+      verification,
+      session,
+      true,
+    ).catch((err) => {
+      throw err;
+    });
+
+    if (log)
+      Logger.info(
+        {
+          user: user.id,
+          email: user.email,
+          sessionId: session.id,
+        },
+        "User created.",
+      );
+
+    return user;
   }
 
   changePassword(

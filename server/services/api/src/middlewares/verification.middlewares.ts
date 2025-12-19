@@ -163,6 +163,79 @@ async function sendVerifySessionEmail(
   next();
 }
 
+async function sendWelcomeEmail(
+  req: iRequest,
+  res: Response,
+  next: NextFunction,
+) {
+  if (!req.userData) throw new errors.UserError("UserData Error");
+  if (!req.session) throw new errors.UserError("Session Error");
+
+  const verification = await Verification.generate2faLink(
+    req.userData,
+    req.session,
+    "WELCOME_EMAIL",
+  ).catch((err) => {
+    throw err;
+  });
+
+  let data: any = {
+    exponencialEmailExpires: {
+      increment: 1,
+    },
+  };
+
+  if (req.session.exponencialEmailExpires >= 12) {
+    data = {
+      exponencialEmailExpires: 16,
+    };
+  }
+
+  req.session = await Prisma.session.update({
+    where: {
+      id: req.session.id,
+    },
+    data,
+    include: {
+      ip: true,
+    },
+  });
+
+  let timeLeft = Verification.getExponencialTime(req.session);
+
+  let minutes = new Date(timeLeft).getMinutes();
+  let seconds = new Date(timeLeft).getSeconds();
+  let hours = new Date(timeLeft).getHours();
+
+  let pretty = `${minutes}m ${seconds}s`;
+
+  if (hours >= 1) pretty = `${hours}h ${minutes}m ${seconds}s`;
+
+  await Verification.sendTransacionalEmail(
+    req.userData,
+    verification,
+    req.session,
+  ).catch((err) => {
+    throw new errors.InternalServerError(
+      "Erro ao enviar o email de verificação.",
+    );
+  });
+
+  req.response = {
+    statusCode: 200,
+    output: {
+      status: "Ok",
+      message: getMessage("sendedEmail", req.session.locale || "pt-br"),
+      info: {
+        timeLeft,
+        pretty,
+      },
+    },
+  };
+
+  next();
+}
+
 async function sendVerificationEmail(
   req: iRequest,
   res: Response,
@@ -580,6 +653,7 @@ async function logoutAllSessions(
 }
 
 export default {
+  sendWelcomeEmail,
   logoutAllSessions,
   changePasswd,
   validateBlockAllSessionsToken,

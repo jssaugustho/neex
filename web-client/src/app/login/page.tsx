@@ -162,6 +162,16 @@ export default function Login() {
                 ? "Entrando..."
                 : "Fazer Login"}
             </Button>
+            <Button
+              className="back"
+              onClick={() => {
+                push("/register");
+              }}
+              background={"transparent"}
+              type="button"
+            >
+              Criar Nova Conta
+            </Button>
           </div>
         </div>
       </form>

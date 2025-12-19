@@ -1,6 +1,7 @@
 "use client";
 
 import { iSession } from "@/@types/session";
+import { loadFingrerprint } from "./api";
 
 export default function getStorage(): iSession {
   if (!window)
@@ -22,18 +23,23 @@ export default function getStorage(): iSession {
   let email = localStorage.getItem("session@email");
   let remember = localStorage.getItem("session@remember") === "true";
   let signed = localStorage.getItem("session@signed") === "true";
+  let stage = (localStorage.getItem("session@stage") || null) as
+    | "welcome"
+    | null;
 
   if (
     typeof remember === "boolean" &&
     typeof emailVerified === "boolean" &&
     typeof signed === "boolean" &&
-    email
+    email &&
+    [null, "welcome"].includes(stage)
   )
     return {
       theme: definedTheme,
       remember,
       signed,
       email,
+      stage,
     };
 
   return {

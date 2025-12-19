@@ -5,6 +5,7 @@ import errors from "../../errors/errors.js";
 import { getMessage } from "../../lib/getMessage.js";
 
 import Core from "../../core/core.js";
+import Logger from "packages/core/src/core/Logger/Logger.js";
 
 const { Prisma } = Core;
 
@@ -67,7 +68,7 @@ class PhoneType implements iValidateString {
 
       //verify if email exists
       if (findEmail) {
-        resolve(false);
+        reject(new errors.UserError(getMessage("emailInUse")));
       }
 
       //check if email exists

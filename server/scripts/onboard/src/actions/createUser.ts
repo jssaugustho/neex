@@ -4,6 +4,7 @@ import inquirer from "inquirer";
 import PasswdValidator from "../validators/PasswdValidator.js";
 import session from "../lib/session.js";
 import writeInEnv from "../lib/environment.js";
+import PhoneType from "../validators/PhoneType.js";
 
 const { User, Cryptography } = Neex();
 
@@ -63,6 +64,8 @@ async function createUser() {
       },
     ]);
 
+  let prettyPhone = new PhoneType(phone).pretty;
+
   console.log("\nCreating user...");
 
   const user = await User.createNewUser(
@@ -70,7 +73,7 @@ async function createUser() {
     email,
     name,
     lastName,
-    phone,
+    prettyPhone,
     await Cryptography.hash(passwd),
     gender,
     false,

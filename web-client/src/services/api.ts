@@ -1,5 +1,3 @@
-"use client";
-
 import axios, {
   Axios,
   AxiosError,
@@ -9,11 +7,10 @@ import axios, {
 } from "axios";
 
 import FingerprintJS from "@fingerprintjs/fingerprintjs";
-import { useRouter } from "next/navigation";
 
 let fingerprint: string | null;
 
-const loadFingrerprint = async () => {
+export const loadFingrerprint = async () => {
   if (fingerprint) return fingerprint;
 
   const fp = await FingerprintJS.load();
@@ -21,12 +18,15 @@ const loadFingrerprint = async () => {
   const result = await fp.get();
 
   fingerprint = result.visitorId;
+
   return result.visitorId;
 };
 
 export default function initApi(endSession: () => void): AxiosInstance {
+  console.log("API URL: ", process.env.NEXT_PUBLIC_API_URL);
+
   const api = axios.create({
-    baseURL: process.env.BACK_END_URL || "http://localhost:3000/core",
+    baseURL: process.env.NEXT_PUBLIC_API_URL,
     withCredentials: true,
   });
 

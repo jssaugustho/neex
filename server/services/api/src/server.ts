@@ -1,4 +1,4 @@
-import { config } from "dotenv";
+import "dotenv/config";
 import App from "./App.js";
 import Core from "./core/core.js";
 import { fileURLToPath } from "url";

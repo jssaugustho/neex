@@ -15,10 +15,13 @@
     "axios": "^1.9.0",
     "flaticon": "^0.1.0",
     "framer-motion": "^12.18.1",
+    "geoip-lite": "^1.4.10",
     "JSON": "^1.0.0",
-    "next": "15.3.3",
+    "next": "^15.5.6",
     "react": "^19.0.0",
-    "react-dom": "^19.0.0"
+    "react-dom": "^19.0.0",
+    "thread-stream": "^4.0.0",
+    "zod": "^4.1.13"
   },
   "devDependencies": {
     "@eslint/eslintrc": "^3",

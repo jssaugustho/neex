@@ -9,5 +9,10 @@
       "path": "../../packages/core"
     }
   ],
-  "include": ["src", "src/env.d.ts", "src/server.ts"]
+  "include": [
+    "src",
+    "src/env.d.ts",
+    "src/server.ts",
+    "../../packages/core/src/core/Logger"
+  ]
 }

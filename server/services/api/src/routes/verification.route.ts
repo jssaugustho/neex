@@ -80,6 +80,43 @@ verificationRoute.post(
   authControllers.preAuthentication,
 );
 
+/** OK -  Enviar email de verificação de sessão com token "VERIFY_SESSION".
+ *  @swagger
+ *  /verification/send-verify-session-email:
+ *    post:
+ *      summary: Enviar email para autorizar um novo dispositivo com um token "VERIFY_SESSION".
+ *      tags:
+ *        - Verification
+ *        - Security
+ *      description: Envia um email com o token "VERIFY_SESSION".
+ *      requestBody:
+ *        $ref: "#/components/requestBodies/SendEmail"
+ *      parameters:
+ *        - $ref: "#/components/parameters/FingerprintIdHeader"
+ *        - $ref: "#/components/parameters/TimeZoneHeader"
+ *        - $ref: "#/components/parameters/UserAgentHeader"
+ *        - $ref: "#/components/parameters/AcceptLanguageHeader"
+ *        - $ref: "#/components/parameters/SessionIdHeader"
+ *      security:
+ *        - bearerAuth: []
+ *      responses:
+ *        200:
+ *          $ref: "#/components/responses/SendedEmail"
+ *        400:
+ *          $ref: "#/components/responses/UserError"
+ *        401:
+ *          $ref: "#/components/responses/AuthError"
+ *        502:
+ *          $ref: "#/components/responses/InternalServerError"
+ */
+verificationRoute.post(
+  "/verification/send-welcome-email",
+  verificationMiddlewares.validateEmail,
+  verificationMiddlewares.validateResend,
+  verificationMiddlewares.sendWelcomeEmail,
+  verificationControllers.response,
+);
+
 /** Enviar email de verificação para o usuário.
  *  @swagger
  *  /verification/send-verification-email:

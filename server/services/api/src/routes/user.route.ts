@@ -16,14 +16,21 @@ users.post(
   "/user",
   userMiddlewares.validateRegisterParams,
   userMiddlewares.registerNewUser,
-  userControllers.response
+  userControllers.response,
 );
 
 //email exists
 users.post(
   "/email-exists",
   userMiddlewares.emailExists,
-  userControllers.response
+  userControllers.response,
+);
+
+//email exists
+users.post(
+  "/phone-exists",
+  userMiddlewares.phoneExists,
+  userControllers.response,
 );
 
 //get logged user
@@ -31,7 +38,7 @@ users.get(
   "/user",
   authMiddlewares.verifyToken,
   userMiddlewares.getUser,
-  userControllers.response
+  userControllers.response,
 );
 
 //get one user (only ADMIN || SUPPORT)
@@ -41,7 +48,7 @@ users.get(
   commonMiddlewares.verifyAdminAndSupport,
   userMiddlewares.validateUserId,
   userMiddlewares.getUser,
-  userControllers.response
+  userControllers.response,
 );
 
 //get all users (only ADMIN || SUPPORT)
@@ -52,7 +59,7 @@ users.get(
   userMiddlewares.validateSearch,
   commonMiddlewares.validateSteps,
   userMiddlewares.getUsers,
-  userControllers.response
+  userControllers.response,
 );
 
 //get all users count (only ADMIN || SUPPORT)
@@ -62,7 +69,7 @@ users.get(
   commonMiddlewares.verifyAdminAndSupport,
   userMiddlewares.validateSearch,
   userMiddlewares.countAllUsers,
-  userControllers.response
+  userControllers.response,
 );
 
 //patch user
@@ -72,7 +79,7 @@ users.patch(
   userMiddlewares.validateUpdateParams,
   userMiddlewares.ownUserQuery,
   userMiddlewares.updateUsers,
-  userControllers.response
+  userControllers.response,
 );
 
 //patch user (only ADMIN || SUPPORT)
@@ -82,7 +89,7 @@ users.patch(
   userMiddlewares.validateUpdateParams,
   userMiddlewares.validateUpdateQuery,
   userMiddlewares.updateUsers,
-  userControllers.response
+  userControllers.response,
 );
 
 export default users;

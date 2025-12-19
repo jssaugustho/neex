@@ -8,8 +8,6 @@ export default function LoginTheme({
 }: Readonly<{
   children: React.ReactNode;
 }>) {
-  const { session } = useAuth();
-
   return (
     <div className={styles.pageContainer}>
       <div className={styles.loginContainer}>

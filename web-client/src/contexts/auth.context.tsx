@@ -6,7 +6,7 @@ import { iSession } from "@/@types/session";
 import Loader from "@/components/loader/loader";
 
 import { useUser } from "@/hooks/useUser";
-import initApi from "@/services/api";
+import initApi, { loadFingrerprint } from "@/services/api";
 
 import getStorage from "@/services/getStorage";
 

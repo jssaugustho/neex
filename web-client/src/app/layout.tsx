@@ -9,7 +9,6 @@ import { QueryProvider } from "@/contexts/queryClient";
 import { SendEmailProvider } from "../contexts/sendEmail.context";
 
 import type { Metadata } from "next";
-import { AnimatePresence } from "framer-motion";
 import { NavigationProvider } from "@/contexts/navigation.context";
 
 export const metadata: Metadata = {

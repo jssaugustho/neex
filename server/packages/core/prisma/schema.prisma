@@ -85,10 +85,10 @@ model User {
   name                   String
   lastName               String         @default("")
   phone                  String         @unique
-  gender Gender
+  gender                 String
   role                   Role           @default(USER)
-  locale String
-  timeZone String
+  locale                 String
+  timeZone               String
   passwd                 Passwd[]      
   verification           Verification[]
   Session                Session[]      @relation("authenticatedUser")
@@ -349,12 +349,6 @@ enum Role {
   ADMIN
   SUPPORT
   USER
-}
-
-enum Gender {
-  Male
-  Female
-  Other
 }
 
 enum VerificationType {

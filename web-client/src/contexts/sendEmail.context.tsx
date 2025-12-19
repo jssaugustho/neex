@@ -72,6 +72,14 @@ export const SendEmailProvider = ({
   const [timeString, setTimeString] = useState("");
 
   useLayoutEffect(() => {
+    const storage = localStorage.getItem("session@email");
+
+    if (storage) {
+      setEmail(storage);
+    }
+  }, []);
+
+  useLayoutEffect(() => {
     if (timeLeft >= 1000) {
       const interval = setInterval(() => {
         setTimeLeft((n) => n - 1000);

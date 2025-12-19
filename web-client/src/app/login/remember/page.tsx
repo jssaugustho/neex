@@ -10,12 +10,12 @@ import { useAppRouter } from "@/contexts/navigation.context";
 
 export default function Remember() {
   const { push } = useAppRouter();
-  const { isPending, mutate } = useAuthentication();
+  const { isPending, mutateAsync } = useAuthentication();
 
   const { session } = useAuth();
 
-  const handleClick = (remember: boolean) => {
-    mutate({
+  const handleClick = async (remember: boolean) => {
+    await mutateAsync({
       remember,
     });
   };

@@ -20,7 +20,7 @@ import ObjectIdType from "../types/ObjectIdType/ObjectIdType.js";
 import Core from "../core/core.js";
 import iSessionPayload from "../@types/iSessionPayload/iSessionPayload.js";
 
-const { User, Verification, Prisma, Cryptography } = Core;
+const { User, Verification, Prisma, Cryptography, Logger } = Core;
 
 //verify login and send user id to next in req.id
 async function validateRegisterParams(
@@ -28,6 +28,8 @@ async function validateRegisterParams(
   res: Response,
   next: NextFunction,
 ) {
+  Logger.info({ req: req.body }, "Registro de usuário.");
+
   if (!req.session) throw new errors.InternalServerError("Session error");
 
   let email = new EmailType(req.body.email, req.session.locale);
@@ -45,6 +47,10 @@ async function validateRegisterParams(
   req.data.email = email.getValue();
 
   const passwdValidator = new PasswdType(req.body.passwd, req.session.locale);
+
+  req.data.gender = ["Male", "Female", "Non"].includes(req.body.gender)
+    ? req.body.gender
+    : "Male";
 
   req.data.passwd = await passwdValidator.getHash();
   req.data.name = new SmallTextType(
@@ -65,7 +71,7 @@ async function registerNewUser(
   res: Response,
   next: NextFunction,
 ) {
-  req.userData = (await User.createNewUser(
+  await User.createNewUser(
     req.session as iSessionPayload,
     req.data.email,
     req.data.name,
@@ -74,17 +80,21 @@ async function registerNewUser(
     req.data.passwd,
     req.data.gender,
     true,
-  ).catch(next)) as iUser;
+  )
+    .then((user) => {
+      Logger.info({ user }, "Usuário criado.");
 
-  req.response = {
-    statusCode: 201,
-    output: {
-      status: "Ok",
-      message: "Usuário criado com sucesso.",
-    },
-  };
+      req.response = {
+        statusCode: 201,
+        output: {
+          status: "Ok",
+          message: "Usuário criado com sucesso.",
+        },
+      };
 
-  next();
+      next();
+    })
+    .catch(next);
 }
 
 async function emailExists(req: iRequest, res: Response, next: NextFunction) {
@@ -101,6 +111,46 @@ async function emailExists(req: iRequest, res: Response, next: NextFunction) {
     output: {
       status: "Ok",
       message: getMessage("emailAvaible", req.session.locale),
+    },
+  };
+
+  next();
+}
+
+async function phoneExists(req: iRequest, res: Response, next: NextFunction) {
+  if (!req.session) throw new errors.InternalServerError("Session error");
+
+  let phone = new PhoneType(req.body.phone);
+
+  Logger.info(
+    {
+      phone,
+    },
+    "Verificando disponibilidade de número...",
+  );
+
+  await phone.avaible().catch((err) => {
+    Logger.info(
+      {
+        phone,
+      },
+      "Número em uso.",
+    );
+    throw err;
+  });
+
+  Logger.info(
+    {
+      phone,
+    },
+    "Número disponível.",
+  );
+
+  req.response = {
+    statusCode: 200,
+    output: {
+      status: "Ok",
+      message: getMessage("phoneAvaible"),
     },
   };
 
@@ -465,6 +515,7 @@ async function updateUsers(req: iRequest, res: Response, next: NextFunction) {
 }
 
 export default {
+  phoneExists,
   validateChangePasswd,
   validateRegisterParams,
   registerNewUser,

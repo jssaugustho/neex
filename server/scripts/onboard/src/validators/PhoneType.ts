@@ -1,6 +1,6 @@
 import Neex from "@neex/core";
 
-const { Prisma } = Neex();
+const { Prisma } = Neex;
 
 class PhoneType {
   regex = /^\(?\d{2}\)?\s?(?:9\d{4}|\d{4})-?\d{4}$/;

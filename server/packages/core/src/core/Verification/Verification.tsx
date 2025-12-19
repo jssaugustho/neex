@@ -25,6 +25,7 @@ import VerificationEmail from "../Email/models/VerificationEmail.js";
 import Prisma from "../Prisma/Prisma.js";
 import VerifySessionEmail from "../Email/models/VerifySessionEmail.js";
 import iSessionPayload from "../../@types/iSessionPayload/iSessionPayload.js";
+import Logger from "../Logger/Logger.js";
 
 class Verification {
   async notificateEmailVerified(user: iUser) {
@@ -87,35 +88,33 @@ class Verification {
       | "LOGOUT_SESSION",
     unique = false,
   ): Promise<iVerification> {
-    return new Promise(async (resolve, reject) => {
-      const token = jwt.sign(
-        {
-          id: user.id,
-          sessionId: session.id,
-          type,
-          unique,
-        },
-        process.env.JWT_VERIFICATION_SECRET as string,
-        {
-          expiresIn: 1000 * 60 * 10,
-        },
-      );
+    const token = jwt.sign(
+      {
+        id: user.id,
+        sessionId: session.id,
+        type,
+        unique,
+      },
+      process.env.JWT_VERIFICATION_SECRET as string,
+      {
+        expiresIn: 1000 * 60 * 10,
+      },
+    );
 
-      let verification = (await Prisma.verification.create({
-        data: {
-          token,
-          type,
-          used: false,
-          user: {
-            connect: {
-              id: user.id,
-            },
+    let verification = (await Prisma.verification.create({
+      data: {
+        token,
+        type,
+        used: false,
+        user: {
+          connect: {
+            id: user.id,
           },
         },
-      })) as iVerification;
+      },
+    })) as iVerification;
 
-      resolve(verification);
-    });
+    return verification;
   }
 
   async verifyEmailToken(
@@ -283,7 +282,7 @@ class Verification {
       emailModel,
       log,
     ).catch((err) => {
-      console.log(err);
+      throw err;
     });
   }
 
@@ -293,7 +292,7 @@ class Verification {
       "Verifique seu email | Neex Club ©",
       <WelcomeMessage token={emailToken} user={user} />,
     ).catch((err) => {
-      console.log(err);
+      throw err;
     });
   }
 }

@@ -16,7 +16,6 @@ import swaggerUi from "swagger-ui-express";
 import swaggerSpec from "./config/swaggerSpec.js";
 import verificationRoute from "./routes/verification.route.js";
 import Core from "./core/core.js";
-import getEnvironment from "./lib/getEnvironment.js";
 
 const { Logger } = Core;
 
@@ -24,8 +23,6 @@ class App {
   app = express();
 
   constructor() {
-    getEnvironment(process.env);
-
     //fingerprint
     this.app.disable("x-powered-by");
 
@@ -35,7 +32,7 @@ class App {
 
     this.app.use(
       cors({
-        origin: ["http://localhost:4000"],
+        origin: [process.env.WEB_CLIENT_URL],
         allowedHeaders: [
           "Content-Type",
           "Authorization",

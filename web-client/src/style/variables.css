@@ -21,8 +21,8 @@
   --sub-text-color: #929292;
   --background-color: #0e0a0c;
   --contrast-color: #14151e;
-  --hover-color: #583e47;
-  --error-red: rgb(255, 0, 89);
+  --hover-color: #444444;
+  --error-red: rgb(255, 105, 157);
   --error-yellow: rgb(245, 166, 47);
   --error-green: rgb(37, 199, 37);
   --accent-brightness: 140%;

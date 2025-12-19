@@ -13,16 +13,15 @@ import {
 } from "@react-email/components";
 import React from "react";
 
-const baseUrl = process.env.VERCEL_URL
-  ? `https://${process.env.VERCEL_URL}`
+const baseUrl = process.env.WEB_CLIENT_URL
+  ? `https://${process.env.WEB_CLIENT_URL}`
   : "";
 
 const WelcomeMessage = (props: { token: string; user: iUser }) => (
   <Html>
     <Head />
     <Preview>
-      Bem-vindo ao LuxCRM! Ative sua conta e comece a gerar demanda com ajuda da
-      nossa IA.
+      Bem-vindo à Neex Pay! Ative sua conta e comece a receber pagamentos agora.
     </Preview>
     <Body style={main}>
       <Container style={container}>
@@ -35,7 +34,7 @@ const WelcomeMessage = (props: { token: string; user: iUser }) => (
           />
           <Hr style={hr} />
           <Text style={title}>
-            Olá {props.user.name}, seja bem-vindo ao dashboard da Neex!
+            Olá {props.user.name}, seja bem vindo à Neex Pay!
           </Text>
           <Text style={paragraph}>
             Estamos felizes por ter você com a gente.
@@ -45,14 +44,14 @@ const WelcomeMessage = (props: { token: string; user: iUser }) => (
           </Text>
           <Button
             style={button}
-            href={`${process.env.WEB_CLIENT_URL}/login/verify-session/${props.token}/verify`}
+            href={`${process.env.WEB_CLIENT_URL}/register/welcome/${props.token}/verify`}
           >
             Ativar Minha Conta
           </Button>
           <Hr style={hr} />
           <Text style={paragraph}>
             Ao ativar a conta você terá acesso à todas as instruções necessárias
-            para começar a receber seus clientes e gerar demanda com a nossa IA.
+            para começar a receber pagamentos na Neex Pay.
           </Text>
           <Text style={paragraph}>— Equipe Neex.</Text>
           <Hr style={hr} />

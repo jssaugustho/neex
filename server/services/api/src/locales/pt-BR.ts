@@ -69,6 +69,8 @@ const ptBR = {
   requiresOldPasswd: "Senha antiga incorreta.",
   tokenVerified: "Token verificado com sucesso.",
   changedPasswd: "Senha redefinida com sucesso.",
+  emailAvaible: "Email disponível.",
+  phoneAvaible: "Número disponível.",
 } as const;
 
 export default ptBR;
